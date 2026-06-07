@@ -1,0 +1,2362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Health Care Physiotherapy | Advance Rehab Centre Gurugram</title>
+  
+  <meta name="description" content="Gurugram's premier biophilic physical therapy clinic. Over 220 5-star reviews. Specializing in Orthopaedic, Neurological, Sports Injury, Pediatric, and Post-Operative Rehabilitation.">
+  <meta name="keywords" content="Physiotherapist Gurugram, Physiotherapy Center Gurugram, Advance Rehab Centre, Sports Physio, Knee Rehab, Spine Rehabilitation">
+  
+  <!-- Google Fonts: Outfit (Headings) and Plus Jakarta Sans (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* -------------------------------------------------------------
+       1. DESIGN SYSTEM & INITIAL ROOT VARIABLES
+       ------------------------------------------------------------- */
+    :root {
+      --color-cream: #fefae0;
+      --color-cream-dark: #f4f1de;
+      --color-olive: #606c38;
+      --color-forest: #283618;
+      --color-brown: #8b5a2b;
+      --color-sage: #a3b18a;
+      --color-moss: #3f4e2f;
+      --color-leaf-light: #ccd5ae;
+      --color-text-dark: #1b2412;
+      --color-text-light: #fefae0;
+      --font-heading: 'Outfit', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --transition-smooth: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+      --transition-organic: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-olive) var(--color-cream);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--color-cream);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--color-olive);
+      border-radius: 10px;
+      border: 2px solid var(--color-cream);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--color-cream);
+      color: var(--color-text-dark);
+      line-height: 1.65;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--color-forest);
+    }
+
+    p {
+      margin-bottom: 1.5rem;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: var(--transition-smooth);
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Utility spacing classes - 100px+ vertical padding */
+    .section-padding {
+      padding: 120px 0;
+      position: relative;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      position: relative;
+      z-index: 5;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 80px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .section-header .subtitle {
+      font-family: var(--font-heading);
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--color-brown);
+      letter-spacing: 2px;
+      font-size: 0.9rem;
+      display: block;
+      margin-bottom: 0.8rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2.2rem, 4vw, 3rem);
+      color: var(--color-forest);
+    }
+
+    .highlight {
+      color: var(--color-olive);
+      position: relative;
+      display: inline-block;
+    }
+
+    .highlight::after {
+      content: '';
+      position: absolute;
+      bottom: 4px;
+      left: 0;
+      width: 100%;
+      height: 8px;
+      background: var(--color-leaf-light);
+      z-index: -1;
+      border-radius: 10px;
+      opacity: 0.5;
+    }
+
+    /* -------------------------------------------------------------
+       2. BACKGROUND BOTANICAL FLOATING LAYER
+       ------------------------------------------------------------- */
+    .biophilic-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .bg-leaf {
+      position: absolute;
+      opacity: 0.08;
+      pointer-events: none;
+      animation: floatLeaf 20s linear infinite;
+    }
+
+    @keyframes floatLeaf {
+      0% {
+        transform: translateY(110vh) rotate(0deg) translateX(0);
+      }
+      50% {
+        transform: translateY(50vh) rotate(180deg) translateX(80px);
+      }
+      100% {
+        transform: translateY(-10vh) rotate(360deg) translateX(-20px);
+      }
+    }
+
+    /* -------------------------------------------------------------
+       3. REVEAL & SWAY ANIMATION STYLES (VANILLA JS OBSERVER)
+       ------------------------------------------------------------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(60px) scale(0.97);
+      transition: opacity 1.2s cubic-bezier(0.25, 1, 0.5, 1), transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .sway {
+      animation: swayEffect 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes swayEffect {
+      0% { transform: translateY(0) rotate(-1.5deg); }
+      100% { transform: translateY(-10px) rotate(1.5deg); }
+    }
+
+    /* Curved Dividers */
+    .divider {
+      position: absolute;
+      width: 100%;
+      line-height: 0;
+      z-index: 4;
+      pointer-events: none;
+    }
+    .divider-top {
+      top: -1px;
+    }
+    .divider-bottom {
+      bottom: -1px;
+    }
+    .divider svg {
+      display: block;
+      width: 100%;
+      height: 80px;
+    }
+
+    /* -------------------------------------------------------------
+       4. FLOATING ORGANIC NAV ISLAND
+       ------------------------------------------------------------- */
+    .header-nav {
+      position: fixed;
+      top: 25px;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .nav-island {
+      background: rgba(254, 250, 224, 0.85);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      padding: 0.8rem 2.2rem;
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 90%;
+      max-width: 960px;
+      box-shadow: 0 10px 35px rgba(40, 54, 24, 0.1);
+      border: 1.5px solid rgba(96, 108, 56, 0.15);
+      pointer-events: auto;
+      transition: var(--transition-organic);
+    }
+
+    .nav-island.shrink {
+      padding: 0.5rem 1.8rem;
+      max-width: 800px;
+      background: rgba(96, 108, 56, 0.95);
+      border-color: rgba(254, 250, 224, 0.2);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--color-forest);
+      transition: var(--transition-smooth);
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      color: var(--color-olive);
+      transition: var(--transition-smooth);
+    }
+
+    .nav-island.shrink .logo,
+    .nav-island.shrink .logo-icon {
+      color: var(--color-cream);
+    }
+
+    .desktop-menu {
+      display: flex;
+      align-items: center;
+      gap: 1.8rem;
+    }
+
+    .nav-link {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--color-forest);
+      padding: 0.4rem 0.6rem;
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 50%;
+      width: 0;
+      height: 2.5px;
+      background: var(--color-olive);
+      transition: var(--transition-smooth);
+      transform: translateX(-50%);
+      border-radius: 4px;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 70%;
+    }
+
+    .nav-island.shrink .nav-link {
+      color: var(--color-cream-dark);
+    }
+
+    .nav-island.shrink .nav-link::after {
+      background: var(--color-cream);
+    }
+
+    .nav-island.shrink .nav-link:hover {
+      color: var(--color-cream);
+    }
+
+    .nav-cta {
+      background: var(--color-olive);
+      color: var(--color-cream);
+      padding: 0.6rem 1.4rem;
+      border-radius: 30px;
+      font-weight: 700;
+      box-shadow: 0 4px 15px rgba(96, 108, 56, 0.2);
+    }
+
+    .nav-cta:hover {
+      background: var(--color-forest);
+      transform: translateY(-2px);
+    }
+
+    .nav-island.shrink .nav-cta {
+      background: var(--color-cream);
+      color: var(--color-forest);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-island.shrink .nav-cta:hover {
+      background: var(--color-cream-dark);
+      transform: translateY(-2px);
+    }
+
+    /* Mobile Menu Toggle */
+    .menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    .menu-btn span {
+      display: block;
+      width: 25px;
+      height: 3px;
+      background: var(--color-forest);
+      margin: 5px 0;
+      transition: var(--transition-smooth);
+      border-radius: 2px;
+    }
+
+    .nav-island.shrink .menu-btn span {
+      background: var(--color-cream);
+    }
+
+    /* Mobile Drawer */
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: var(--color-forest);
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 2rem;
+      padding: 2rem;
+      clip-path: circle(0px at 90% 50px);
+      transition: clip-path 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+
+    .mobile-menu.open {
+      clip-path: circle(150% at 90% 50px);
+    }
+
+    .mobile-link {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--color-cream);
+      transition: var(--transition-smooth);
+    }
+
+    .mobile-link:hover {
+      color: var(--color-leaf-light);
+      transform: scale(1.1);
+    }
+
+    .mobile-contact {
+      margin-top: 2rem;
+      text-align: center;
+      color: var(--color-cream-dark);
+      font-size: 1.1rem;
+    }
+
+    .mobile-contact a {
+      display: block;
+      margin-top: 10px;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--color-leaf-light);
+    }
+
+    /* -------------------------------------------------------------
+       5. HERO SECTION: CIRCULAR TEXT-WRAP & ROTATING RING
+       ------------------------------------------------------------- */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 150px;
+      padding-bottom: 120px;
+      background: radial-gradient(circle at 80% 20%, #f4f8eb 0%, var(--color-cream) 100%);
+    }
+
+    .hero-layout {
+      display: block;
+      overflow: visible;
+    }
+
+    /* Wrap shape properties */
+    .hero-image-wrap {
+      float: right;
+      width: min(440px, 42vw);
+      height: min(440px, 42vw);
+      margin-left: 50px;
+      margin-bottom: 30px;
+      margin-top: 20px;
+      shape-outside: circle(50%);
+      position: relative;
+      z-index: 10;
+    }
+
+    .circle-frame {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 6px solid var(--color-cream);
+      box-shadow: 0 20px 45px rgba(96, 108, 56, 0.15);
+      position: relative;
+      z-index: 5;
+    }
+
+    .circle-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Text ring SVG around image */
+    .text-ring-svg {
+      position: absolute;
+      top: -20px;
+      left: -20px;
+      width: calc(100% + 40px);
+      height: calc(100% + 40px);
+      animation: rotateRing 25s linear infinite;
+      transform-origin: center;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .text-ring-svg text {
+      font-family: var(--font-heading);
+      font-size: 8px;
+      fill: var(--color-olive);
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    @keyframes rotateRing {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .hero-text {
+      position: relative;
+      z-index: 6;
+    }
+
+    .hero-badge-container {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(96, 108, 56, 0.08);
+      border: 1px solid rgba(96, 108, 56, 0.15);
+      padding: 0.5rem 1.2rem;
+      border-radius: 30px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-badge-container svg {
+      width: 18px;
+      height: 18px;
+      color: var(--color-olive);
+    }
+
+    .hero-badge-container span {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--color-forest);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2.5rem, 5.5vw, 4.2rem);
+      margin-bottom: 2rem;
+      color: var(--color-forest);
+      letter-spacing: -0.5px;
+    }
+
+    .hero-lead {
+      font-size: 1.25rem;
+      color: var(--color-forest);
+      font-weight: 600;
+      margin-bottom: 1.8rem;
+    }
+
+    .hero-paragraph {
+      font-size: 1.1rem;
+      color: rgba(27, 36, 18, 0.85);
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-ctas {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 1.1rem 2.2rem;
+      border-radius: 40px;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.05rem;
+      transition: var(--transition-organic);
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background-color: var(--color-olive);
+      color: var(--color-cream);
+      box-shadow: 0 10px 25px rgba(96, 108, 56, 0.3);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--color-forest);
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 15px 30px rgba(40, 54, 24, 0.4);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--color-forest);
+      border: 2px solid var(--color-forest);
+    }
+
+    .btn-secondary:hover {
+      background-color: rgba(40, 54, 24, 0.05);
+      transform: translateY(-4px);
+    }
+
+    .btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .hero-trust-badge {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      border-left: 3px solid var(--color-olive);
+      padding-left: 15px;
+    }
+
+    .trust-stars {
+      color: #dda15e;
+      font-size: 1.4rem;
+      letter-spacing: 1px;
+    }
+
+    .trust-text {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--color-forest);
+    }
+
+    /* -------------------------------------------------------------
+       6. STATS SECTION: FLOATING LEAVES DESIGN
+       ------------------------------------------------------------- */
+    #stats {
+      background-color: var(--color-forest);
+      overflow: hidden;
+    }
+
+    .stats-layout {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      align-items: center;
+      gap: 40px 20px;
+      padding: 60px 0;
+    }
+
+    /* Symmetrical / Asymmetrical leaf shape cards */
+    .stat-leaf {
+      background: var(--color-cream);
+      color: var(--color-forest);
+      padding: 3rem 2rem;
+      width: 230px;
+      height: 230px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+      border: 2px solid var(--color-olive);
+      position: relative;
+      transition: var(--transition-organic);
+      transform: translateY(var(--offset-y, 0px));
+      animation: floatSway 7s ease-in-out infinite alternate;
+      animation-delay: var(--delay, 0s);
+    }
+
+    .stat-leaf:nth-child(odd) {
+      border-radius: 0 90% 0 90%;
+    }
+
+    .stat-leaf:nth-child(even) {
+      border-radius: 90% 0 90% 0;
+    }
+
+    @keyframes floatSway {
+      0% {
+        transform: translateY(var(--offset-y, 0px)) rotate(-2deg);
+      }
+      100% {
+        transform: translateY(calc(var(--offset-y, 0px) - 20px)) rotate(2deg);
+      }
+    }
+
+    .stat-leaf:hover {
+      transform: scale(1.1) rotate(5deg) !important;
+      z-index: 10;
+      background: var(--color-olive);
+      color: var(--color-cream);
+      border-color: var(--color-cream);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+    }
+
+    .stat-number {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 3rem;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.95rem;
+      font-weight: 700;
+      opacity: 0.9;
+    }
+
+    /* -------------------------------------------------------------
+       7. SERVICES SECTION: STAGGERED ORGANIC BLOB CARDS
+       ------------------------------------------------------------- */
+    #services {
+      background-color: var(--color-cream);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 60px 40px;
+      padding-top: 40px;
+    }
+
+    /* Staggering columns via translation */
+    .services-grid > :nth-child(3n+1) {
+      transform: translateY(0);
+    }
+    .services-grid > :nth-child(3n+2) {
+      transform: translateY(40px);
+    }
+    .services-grid > :nth-child(3n) {
+      transform: translateY(80px);
+    }
+
+    .service-card {
+      background: rgba(96, 108, 56, 0.05);
+      border: 1.5px solid rgba(96, 108, 56, 0.1);
+      padding: 3rem 2.2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      transition: var(--transition-organic), border-radius 1.2s ease-in-out;
+      box-shadow: 0 10px 30px rgba(96, 108, 56, 0.03);
+    }
+
+    /* Unique Asymmetric Organic Shapes */
+    .card-shape-1 { border-radius: 65% 35% 55% 45% / 55% 45% 55% 45%; }
+    .card-shape-2 { border-radius: 45% 55% 35% 65% / 45% 55% 45% 55%; }
+    .card-shape-3 { border-radius: 55% 45% 65% 35% / 55% 35% 65% 35%; }
+    .card-shape-4 { border-radius: 35% 65% 45% 55% / 35% 65% 35% 65%; }
+    .card-shape-5 { border-radius: 60% 40% 50% 50% / 50% 40% 60% 50%; }
+    .card-shape-6 { border-radius: 50% 50% 35% 65% / 65% 35% 65% 35%; }
+
+    .service-card:hover {
+      transform: scale(1.04) rotate(1deg);
+      border-radius: 40px;
+      background: var(--color-olive);
+      border-color: var(--color-olive);
+      color: var(--color-cream);
+      box-shadow: 0 20px 45px rgba(96, 108, 56, 0.2);
+    }
+
+    .service-icon-wrap {
+      background: rgba(96, 108, 56, 0.1);
+      color: var(--color-olive);
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.8rem;
+      transition: var(--transition-smooth);
+    }
+
+    .service-icon-wrap svg {
+      width: 32px;
+      height: 32px;
+      fill: currentColor;
+    }
+
+    .service-card:hover .service-icon-wrap {
+      background: var(--color-cream);
+      color: var(--color-olive);
+      transform: scale(1.1) rotate(15deg);
+    }
+
+    .service-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+      color: var(--color-forest);
+      transition: var(--transition-smooth);
+    }
+
+    .service-card:hover h3 {
+      color: var(--color-cream);
+    }
+
+    .service-card p {
+      font-size: 0.98rem;
+      color: rgba(27, 36, 18, 0.8);
+      margin-bottom: 2rem;
+      transition: var(--transition-smooth);
+    }
+
+    .service-card:hover p {
+      color: var(--color-cream-dark);
+    }
+
+    .service-link {
+      margin-top: auto;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      color: var(--color-olive);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.95rem;
+    }
+
+    .service-link svg {
+      width: 16px;
+      height: 16px;
+      transition: var(--transition-smooth);
+    }
+
+    .service-card:hover .service-link {
+      color: var(--color-cream);
+    }
+
+    .service-card:hover .service-link svg {
+      transform: translateX(4px);
+    }
+
+    /* -------------------------------------------------------------
+       8. ABOUT TIMELINE SECTION: WINDING VINE & NATURE MARKERS
+       ------------------------------------------------------------- */
+    #about {
+      background-color: var(--color-sage);
+    }
+
+    #about .section-header h2,
+    #about .section-header p {
+      color: var(--color-forest);
+    }
+
+    .timeline-container {
+      position: relative;
+      max-width: 1000px;
+      margin: 60px auto 0 auto;
+      padding: 40px 0;
+    }
+
+    /* The growing winding vine container */
+    .timeline-vine-wrap {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .timeline-vine-svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    #vine-path {
+      stroke-dasharray: 2000;
+      stroke-dashoffset: 2000;
+      transition: stroke-dashoffset 0.1s ease-out;
+    }
+
+    .timeline-nodes {
+      display: flex;
+      flex-direction: column;
+      gap: 100px;
+      position: relative;
+      z-index: 12;
+    }
+
+    .timeline-node {
+      display: flex;
+      width: 100%;
+      position: relative;
+    }
+
+    .timeline-node:nth-child(even) {
+      flex-direction: row-reverse;
+    }
+
+    .timeline-node-content {
+      width: 45%;
+      background: var(--color-cream);
+      padding: 2.5rem 2.2rem;
+      border-radius: 30px;
+      box-shadow: 0 15px 35px rgba(40, 54, 24, 0.1);
+      position: relative;
+      border: 1px solid rgba(96, 108, 56, 0.15);
+      transition: var(--transition-organic);
+    }
+
+    .timeline-node-content:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 45px rgba(40, 54, 24, 0.2);
+    }
+
+    .timeline-marker {
+      position: absolute;
+      left: 50%;
+      top: 30px;
+      transform: translate(-50%, -50%) scale(1);
+      width: 44px;
+      height: 44px;
+      background: var(--color-cream);
+      border: 4px solid var(--color-olive);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 15;
+      color: var(--color-olive);
+      transition: var(--transition-organic);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .timeline-marker svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    .timeline-node:hover .timeline-marker {
+      transform: translate(-50%, -50%) scale(1.2) rotate(45deg);
+      background: var(--color-olive);
+      color: var(--color-cream);
+      box-shadow: 0 6px 15px rgba(96, 108, 56, 0.4);
+    }
+
+    .node-year {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--color-brown);
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .timeline-node-content h3 {
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+      color: var(--color-forest);
+    }
+
+    .timeline-node-content p {
+      font-size: 1rem;
+      color: rgba(27, 36, 18, 0.8);
+      margin-bottom: 0;
+    }
+
+    /* -------------------------------------------------------------
+       9. TESTIMONIALS SECTION: OVERLAPPING INTERACTIVE CARDS
+       ------------------------------------------------------------- */
+    #testimonials {
+      background-color: var(--color-moss);
+      overflow: hidden;
+    }
+
+    #testimonials .section-header h2 {
+      color: var(--color-cream);
+    }
+
+    #testimonials .section-header .subtitle {
+      color: var(--color-leaf-light);
+    }
+
+    .testimonials-stack-container {
+      position: relative;
+      height: 480px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 60px;
+    }
+
+    .testimonials-stack {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      height: 340px;
+    }
+
+    .testimonial-card {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: var(--color-cream);
+      padding: 3.5rem;
+      border-radius: 40px 10px 40px 10px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+      border: 1.5px solid rgba(96, 108, 56, 0.15);
+      transform: translate(var(--offset-x), var(--offset-y)) rotate(var(--rotation));
+      transition: var(--transition-organic);
+      cursor: pointer;
+      z-index: var(--z-index);
+    }
+
+    .testimonial-card:hover {
+      transform: translate(var(--offset-x), calc(var(--offset-y) - 20px)) rotate(0deg) scale(1.03);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25);
+      z-index: 99 !important;
+    }
+
+    .testimonial-card.active-card {
+      transform: translate(var(--offset-x), calc(var(--offset-y) - 10px)) rotate(0deg) scale(1.05);
+      border-color: var(--color-olive);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+    }
+
+    .quote-mark {
+      position: absolute;
+      top: 1.5rem;
+      left: 2rem;
+      font-size: 6rem;
+      font-family: var(--font-heading);
+      line-height: 1;
+      color: rgba(96, 108, 56, 0.08);
+      pointer-events: none;
+    }
+
+    .testimonial-body {
+      font-size: 1.15rem;
+      font-style: italic;
+      color: var(--color-forest);
+      margin-bottom: 1.8rem;
+      position: relative;
+      z-index: 5;
+    }
+
+    .testimonial-author-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1.5px solid rgba(96, 108, 56, 0.1);
+      padding-top: 1.2rem;
+    }
+
+    .author-name {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--color-forest);
+    }
+
+    .author-desc {
+      font-size: 0.85rem;
+      color: var(--color-brown);
+      font-weight: 600;
+      display: block;
+    }
+
+    .testimonial-stars {
+      color: #dda15e;
+      font-size: 1.1rem;
+      letter-spacing: 1.5px;
+    }
+
+    /* Shuffling Interactive Hint Indicator */
+    .shuffle-hint {
+      text-align: center;
+      color: var(--color-cream-dark);
+      font-size: 0.9rem;
+      margin-top: 30px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .shuffle-hint svg {
+      width: 18px;
+      height: 18px;
+      animation: bounceHorizontal 1.5s infinite alternate;
+    }
+
+    @keyframes bounceHorizontal {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(6px); }
+    }
+
+    /* -------------------------------------------------------------
+       10. CONTACT SECTION: NATURE-FRAME & OPERATIONAL DETAILS
+       ------------------------------------------------------------- */
+    #contact {
+      background-color: var(--color-cream);
+    }
+
+    /* The Nature Frame container wrapping the main layout grid */
+    .nature-frame {
+      border: 3px solid var(--color-olive);
+      border-radius: 80px 20px 80px 20px;
+      padding: 5rem 4rem;
+      background: var(--color-cream-dark);
+      position: relative;
+      box-shadow: 0 20px 50px rgba(96, 108, 56, 0.1);
+      overflow: hidden;
+    }
+
+    /* Decorative Corner Branches */
+    .frame-decor {
+      position: absolute;
+      width: 140px;
+      height: 140px;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.35;
+      color: var(--color-olive);
+    }
+    .decor-top-left { top: 15px; left: 15px; transform: rotate(0deg); }
+    .decor-bottom-right { bottom: 15px; right: 15px; transform: rotate(180deg); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 60px;
+    }
+
+    .contact-form-side h3 {
+      font-size: 1.8rem;
+      margin-bottom: 2rem;
+      color: var(--color-forest);
+    }
+
+    /* Floating Labels Form Styling */
+    .input-box {
+      position: relative;
+      margin-bottom: 2rem;
+    }
+
+    .input-box input,
+    .input-box textarea,
+    .input-box select {
+      width: 100%;
+      padding: 1.1rem 1.4rem;
+      border: 1.5px solid rgba(96, 108, 56, 0.25);
+      background: rgba(254, 250, 224, 0.5);
+      border-radius: 15px;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--color-text-dark);
+      outline: none;
+      transition: var(--transition-smooth);
+      appearance: none;
+    }
+
+    .input-box select {
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='%23606c38'><path d='M7 10l5 5 5-5z'/></svg>");
+      background-repeat: no-repeat;
+      background-position: right 1.2rem center;
+      background-size: 1.5rem;
+    }
+
+    .input-box input:focus,
+    .input-box textarea:focus,
+    .input-box select:focus {
+      border-color: var(--color-olive);
+      background: var(--color-cream);
+      box-shadow: 0 0 0 4px rgba(96, 108, 56, 0.1);
+    }
+
+    .input-box label {
+      position: absolute;
+      left: 1.4rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: rgba(40, 54, 24, 0.6);
+      transition: var(--transition-smooth);
+      pointer-events: none;
+    }
+
+    .input-box textarea ~ label {
+      top: 1.4rem;
+      transform: none;
+    }
+
+    /* Float label up */
+    .input-box input:focus ~ label,
+    .input-box input:not(:placeholder-shown) ~ label,
+    .input-box textarea:focus ~ label,
+    .input-box textarea:not(:placeholder-shown) ~ label,
+    .input-box select:focus ~ label,
+    .input-box select:valid ~ label {
+      top: -10px;
+      left: 1rem;
+      font-size: 0.8rem;
+      background: var(--color-cream-dark);
+      padding: 0 0.5rem;
+      color: var(--color-olive);
+      font-weight: 700;
+      border-radius: 4px;
+    }
+
+    .submit-btn-wrap {
+      margin-top: 1rem;
+    }
+
+    .btn-leaf-submit {
+      background: var(--color-olive);
+      color: var(--color-cream);
+      border: none;
+      padding: 1.1rem 2.5rem;
+      border-radius: 20px 60px 20px 60px; /* Symmetrical leaf style */
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      transition: var(--transition-organic);
+      box-shadow: 0 10px 25px rgba(96, 108, 56, 0.25);
+    }
+
+    .btn-leaf-submit:hover {
+      background: var(--color-forest);
+      border-radius: 60px 20px 60px 20px; /* morphs to opposite leaf */
+      transform: translateY(-4px);
+      box-shadow: 0 15px 30px rgba(40, 54, 24, 0.35);
+    }
+
+    .btn-leaf-submit svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    /* Toast Notification Alert */
+    .toast-alert {
+      position: fixed;
+      bottom: -100px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--color-forest);
+      color: var(--color-cream);
+      padding: 1.2rem 2.2rem;
+      border-radius: 30px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+      font-weight: 700;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: bottom 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .toast-alert.show {
+      bottom: 40px;
+    }
+
+    .toast-alert svg {
+      width: 24px;
+      height: 24px;
+      color: var(--color-leaf-light);
+    }
+
+    /* Right column: Info & Google Maps */
+    .contact-info-side {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .info-card {
+      background: rgba(254, 250, 224, 0.6);
+      padding: 2.2rem;
+      border-radius: 20px 40px 20px 40px;
+      border: 1px solid rgba(96, 108, 56, 0.1);
+    }
+
+    .info-card h4 {
+      font-size: 1.3rem;
+      color: var(--color-forest);
+      margin-bottom: 1.5rem;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+      margin-bottom: 1.5rem;
+    }
+
+    .info-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .info-icon {
+      background: rgba(96, 108, 56, 0.1);
+      color: var(--color-olive);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .info-icon svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    .info-text strong {
+      display: block;
+      color: var(--color-forest);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .info-text p, .info-text a {
+      margin: 0;
+      font-size: 1.05rem;
+      color: rgba(27, 36, 18, 0.85);
+      font-weight: 600;
+    }
+
+    .info-text a:hover {
+      color: var(--color-brown);
+    }
+
+    /* Custom shaped google map frame */
+    .map-frame-wrapper {
+      width: 100%;
+      height: 280px;
+      border-radius: 40px 10px 40px 10px;
+      overflow: hidden;
+      border: 4px solid var(--color-cream);
+      box-shadow: 0 10px 25px rgba(96, 108, 56, 0.1);
+    }
+
+    .map-frame-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      filter: grayscale(0.2) contrast(1.1);
+    }
+
+    /* -------------------------------------------------------------
+       11. FOOTER: ROOTS IN THE GROUND
+       ------------------------------------------------------------- */
+    footer {
+      background: var(--color-forest);
+      color: var(--color-cream);
+      padding: 80px 0 40px 0;
+      position: relative;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 50px;
+      border-bottom: 1.5px solid rgba(254, 250, 224, 0.1);
+      padding-bottom: 50px;
+      margin-bottom: 40px;
+    }
+
+    .footer-logo {
+      color: var(--color-cream);
+      font-size: 1.6rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-about p {
+      color: var(--color-cream-dark);
+      font-size: 0.98rem;
+      max-width: 380px;
+      opacity: 0.8;
+    }
+
+    .footer-links h5 {
+      font-size: 1.2rem;
+      color: var(--color-leaf-light);
+      margin-bottom: 1.5rem;
+      font-family: var(--font-heading);
+    }
+
+    .footer-links ul {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 0.8rem;
+    }
+
+    .footer-links a {
+      color: var(--color-cream-dark);
+      opacity: 0.8;
+      font-size: 0.95rem;
+    }
+
+    .footer-links a:hover {
+      opacity: 1;
+      color: var(--color-cream);
+      padding-left: 5px;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      color: var(--color-cream-dark);
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    /* -------------------------------------------------------------
+       12. RESPONSIVE MEDIA QUERIES
+       ------------------------------------------------------------- */
+    @media (max-width: 1024px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px 30px;
+      }
+      .services-grid > :nth-child(even) {
+        transform: translateY(40px);
+      }
+      .services-grid > :nth-child(odd) {
+        transform: translateY(0);
+      }
+      .services-grid > :nth-child(3n) {
+        transform: none; /* override desktop staggering */
+      }
+      
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 50px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .section-padding {
+        padding: 80px 0;
+      }
+
+      .desktop-menu {
+        display: none;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      /* Hero wrap shape fallback on mobile */
+      .hero-image-wrap {
+        float: none;
+        margin: 0 auto 50px auto;
+        width: 300px;
+        height: 300px;
+        shape-outside: none;
+      }
+
+      .hero-layout {
+        display: flex;
+        flex-direction: column-reverse;
+      }
+
+      .hero-text {
+        text-align: center;
+      }
+
+      .hero-ctas {
+        justify-content: center;
+      }
+
+      .hero-trust-badge {
+        justify-content: center;
+        border-left: none;
+        border-top: 2px solid var(--color-olive);
+        padding-left: 0;
+        padding-top: 15px;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .services-grid > :nth-child(n) {
+        transform: none !important; /* remove staggering on mobile */
+      }
+
+      .timeline-vine-wrap {
+        left: 20px;
+        transform: none;
+      }
+
+      .timeline-node {
+        flex-direction: row !important;
+      }
+
+      .timeline-node-content {
+        width: calc(100% - 60px);
+        margin-left: 60px;
+      }
+
+      .timeline-marker {
+        left: 20px;
+        transform: translate(-50%, -50%);
+      }
+
+      .timeline-node:hover .timeline-marker {
+        transform: translate(-50%, -50%) scale(1.2);
+      }
+
+      .testimonials-stack-container {
+        height: 520px;
+      }
+
+      .testimonials-stack {
+        height: 400px;
+      }
+
+      .testimonial-card {
+        padding: 2.2rem 1.8rem;
+      }
+
+      .nature-frame {
+        padding: 3.5rem 2rem;
+        border-radius: 40px 10px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Leaves Fall Layer -->
+  <div class="biophilic-bg" id="leaves-container"></div>
+
+  <!-- -------------------------------------------------------------
+       FLOATING ISLAND HEADER NAVIGATION
+       ------------------------------------------------------------- -->
+  <header class="header-nav">
+    <div class="nav-island" id="nav-island">
+      <a href="#hero" class="logo">
+        <svg class="logo-icon" viewBox="0 0 24 24">
+          <path d="M17,8C8,10 5.9,16.17 3.82,21.34L2.18,20.66C4.26,15.5 6.3,9.34 15,7.34V3H17V8M17,14H19V21H17V14M17,10H19V12H17V10Z" fill="currentColor"/>
+        </svg>
+        <span>Advance Rehab</span>
+      </a>
+      <nav class="desktop-menu">
+        <a href="#hero" class="nav-link active">Home</a>
+        <a href="#stats" class="nav-link">Our Impact</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#about" class="nav-link">Healing Journey</a>
+        <a href="#testimonials" class="nav-link">Reviews</a>
+        <a href="#contact" class="nav-cta">Book Appointment</a>
+      </nav>
+      <button class="menu-btn" id="menu-btn" aria-label="Toggle Navigation Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Overlay (Clip Path Transition) -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#hero" class="mobile-link" onclick="toggleMobileMenu()">Home</a>
+    <a href="#stats" class="mobile-link" onclick="toggleMobileMenu()">Our Impact</a>
+    <a href="#services" class="mobile-link" onclick="toggleMobileMenu()">Physio Services</a>
+    <a href="#about" class="mobile-link" onclick="toggleMobileMenu()">Healing Journey</a>
+    <a href="#testimonials" class="mobile-link" onclick="toggleMobileMenu()">Patient Reviews</a>
+    <a href="#contact" class="mobile-link" onclick="toggleMobileMenu()" style="color: var(--color-leaf-light);">Book Consultation</a>
+    <div class="mobile-contact">
+      <p>Gurugram Center</p>
+      <a href="tel:+918571886924">+91 85718 86924</a>
+    </div>
+  </div>
+
+
+  <!-- -------------------------------------------------------------
+       HERO SECTION: CLINIC HIGHLIGHTS & UNIQUE CURVED WRAP
+       ------------------------------------------------------------- -->
+  <section id="hero">
+    <div class="container">
+      <div class="hero-layout">
+        
+        <!-- Large Circular Hero Image Frame with Floating Text Wrap & Ring -->
+        <div class="hero-image-wrap">
+          <div class="circle-frame">
+            <img src="./physio_biophilic_hero.png" alt="Patient recovering in a green biophilic physiotherapy setup in Gurugram">
+          </div>
+          
+          <!-- Rotating Botanical Text Badge -->
+          <svg class="text-ring-svg" viewBox="0 0 200 200">
+            <path id="circle-path" d="M100,12 A88,88 0 1,1 99.9,12" fill="none" />
+            <text>
+              <textPath href="#circle-path">
+                • HEALTH CARE PHYSIOTHERAPY • ADVANCE REHAB CENTRE • GURUGRAM • NATURAL RESILIENCE
+              </textPath>
+            </text>
+          </svg>
+        </div>
+
+        <!-- Hero Content Text (Wraps around the floated circle) -->
+        <div class="hero-text reveal">
+          <div class="hero-badge-container">
+            <svg viewBox="0 0 24 24">
+              <path d="M12,3C17.5,3 22,6.58 22,11C22,15.42 17.5,19 12,19C10.76,19 9.57,18.82 8.47,18.47L4,21V16.5C2.75,15.06 2,13.14 2,11C2,6.58 6.5,3 12,3M20,11C20,7.69 16.41,5 12,5C7.59,5 4,7.69 4,11C4,12.62 4.67,14.07 5.77,15.17L5,17L7.5,15.5C8.84,16.43 10.37,17 12,17C16.41,17 20,14.31 20,11Z" fill="currentColor"/>
+            </svg>
+            <span>Advance Rehab & Physiotherapy Centre</span>
+          </div>
+          
+          <h1>Where Medical Science Meets <span class="highlight">Organic Healing</span></h1>
+          
+          <p class="hero-lead">Returning your body to its natural rhythm of movement, strength, and life.</p>
+          
+          <p class="hero-paragraph">
+            Located in the heart of Gurugram, our advanced rehabilitation facility integrates cutting-edge neuro-muscular science with an organic, biophilic healing environment. We look beyond symptoms to treat your body as a complete ecosystem, accelerating recovery from orthopedic surgery, sports injuries, and spinal conditions with compassionate, evidence-based care.
+          </p>
+
+          <!-- Action Links & Call to action -->
+          <div class="hero-ctas">
+            <a href="#contact" class="btn btn-primary">
+              <span>Book Appointment</span>
+              <svg viewBox="0 0 24 24"><path d="M19,19H5V8H19M19,3H18V1H16V3H8V1H6V3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5A2,2 0 0,0 19,3Z" fill="currentColor"/></svg>
+            </a>
+            <a href="tel:+918571886924" class="btn btn-secondary">
+              <svg viewBox="0 0 24 24"><path d="M6.62,10.79C8.06,13.62 10.38,15.94 13.21,17.38L15.41,15.18C15.69,14.9 16.08,14.82 16.43,14.93C17.55,15.3 18.75,15.5 20,15.5A1,1 0 0,1 21,16.5V20A1,1 0 0,1 20,21A17,17 0 0,1 3,4A1,1 0 0,1 4,3H7.5A1,1 0 0,1 8.5,4C8.5,5.25 8.7,6.45 9.07,7.57C9.18,7.92 9.1,8.31 8.82,8.59L6.62,10.79Z" fill="currentColor"/></svg>
+              <span>+91 85718 86924</span>
+            </a>
+          </div>
+
+          <!-- Trust Signals -->
+          <div class="hero-trust-badge">
+            <div class="trust-stars">★★★★★</div>
+            <div class="trust-text">220+ Verified 5-Star Reviews in Gurugram</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+    
+    <!-- Curved Hill Section Divider (Hero -> Stats) -->
+    <div class="divider divider-bottom">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0,50 C360,110 720,10 1080,90 C1260,115 1380,95 1440,75 L1440,120 L0,120 Z" fill="rgba(40, 54, 24, 0.35)"></path>
+        <path d="M0,70 C320,120 640,30 960,100 C1200,125 1360,80 1440,60 L1440,120 L0,120 Z" fill="#283618"></path>
+      </svg>
+    </div>
+  </section>
+
+
+  <!-- -------------------------------------------------------------
+       STATS SECTION: FLOATING LEAVES OF TRUST
+       ------------------------------------------------------------- -->
+  <section id="stats" class="section-padding">
+    <div class="container">
+      <div class="section-header">
+        <span class="subtitle">Ecosystem of Trust</span>
+        <h2 style="color: var(--color-cream);">Rooted in Exceptional Outcomes</h2>
+      </div>
+      
+      <!-- Leaf shapes drifting independently via CSS animations -->
+      <div class="stats-layout">
+        
+        <div class="stat-leaf reveal" style="--delay: 0s; --offset-y: 20px;">
+          <span class="stat-number">10+</span>
+          <span class="stat-label">Years of Healing Trust</span>
+        </div>
+
+        <div class="stat-leaf reveal" style="--delay: 0.5s; --offset-y: -10px;">
+          <span class="stat-number">15k+</span>
+          <span class="stat-label">Pain-Free Recoveries</span>
+        </div>
+
+        <div class="stat-leaf reveal" style="--delay: 1.2s; --offset-y: 30px;">
+          <span class="stat-number">220+</span>
+          <span class="stat-label">5-Star Google Reviews</span>
+        </div>
+
+        <div class="stat-leaf reveal" style="--delay: 0.8s; --offset-y: -5px;">
+          <span class="stat-number">98%</span>
+          <span class="stat-label">Patient Success Rate</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Curved Transition (Stats -> Services) -->
+    <div class="divider divider-bottom">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0,80 C360,20 720,110 1080,40 C1260,10 1380,30 1440,50 L1440,120 L0,120 Z" fill="#fefae0"></path>
+      </svg>
+    </div>
+  </section>
+
+
+  <!-- -------------------------------------------------------------
+       SERVICES SECTION: STAGGERED ORGANIC BLOB CARDS
+       ------------------------------------------------------------- -->
+  <section id="services" class="section-padding">
+    <div class="container">
+      
+      <div class="section-header">
+        <span class="subtitle">Our Specializations</span>
+        <h2>Comprehensive Physical Therapy</h2>
+      </div>
+
+      <!-- Staggered grid layout. Cards morph border radius on hover -->
+      <div class="services-grid">
+        
+        <!-- Service 1 -->
+        <div class="service-card card-shape-1 reveal">
+          <div class="service-icon-wrap">
+            <svg viewBox="0 0 24 24">
+              <path d="M12,2C6.48,2 2,6.48 2,12C2,17.52 6.48,22 12,22C17.52,22 22,17.52 22,12C22,6.48 17.52,2 12,2M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M15.5,13.5C15.5,14.88 13.88,16 12,16C10.12,16 8.5,14.88 8.5,13.5C8.5,12.63 9.17,11.89 10.15,11.5L8.57,9.91L9.99,8.5L12,10.5L14,8.5L15.42,9.91L13.84,11.5C14.82,11.89 15.5,12.63 15.5,13.5Z" />
+            </svg>
+          </div>
+          <h3>Orthopaedic Rehab</h3>
+          <p>Overcome joint stiffness, spine pain, arthritis, sciatica, and structural imbalances with tailored physiotherapy protocols.</p>
+          <a href="#contact" class="service-link" data-service="orthopaedic">
+            <span>Book Therapy</span>
+            <svg viewBox="0 0 24 24"><path d="M4,11V13H16L10.5,18.5L11.92,19.92L19.84,12L11.92,4.08L10.5,5.5L16,11H4Z" fill="currentColor"/></svg>
+          </a>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="service-card card-shape-2 reveal">
+          <div class="service-icon-wrap">
+            <svg viewBox="0 0 24 24">
+              <path d="M12,3C7.58,3 4,4.79 4,7C4,9.21 7.58,11 12,11C16.42,11 20,9.21 20,7C20,4.79 16.42,3 12,3M12,13C7.58,13 4,14.79 4,17C4,19.21 7.58,21 12,21C16.42,21 20,19.21 20,17C20,14.79 16.42,13 12,13Z" />
+            </svg>
+          </div>
+          <h3>Neurological Recovery</h3>
+          <p>Comprehensive neurological rehabilitation for stroke survivors, neuropathy, paralysis, and balance restoration.</p>
+          <a href="#contact" class="service-link" data-service="neurological">
+            <span>Book Therapy</span>
+            <svg viewBox="0 0 24 24"><path d="M4,11V13H16L10.5,18.5L11.92,19.92L19.84,12L11.92,4.08L10.5,5.5L16,11H4Z" fill="currentColor"/></svg>
+          </a>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="service-card card-shape-3 reveal">
+          <div class="service-icon-wrap">
+            <svg viewBox="0 0 24 24">
+              <path d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z" />
+            </svg>
+          </div>
+          <h3>Sports Injury Care</h3>
+          <p>Rapid pain relief and progressive biomechanical training to recover safely from ligament tears, strains, and sprains.</p>
+          <a href="#contact" class="service-link" data-service="sports">
+            <span>Book Therapy</span>
+            <svg viewBox="0 0 24 24"><path d="M4,11V13H16L10.5,18.5L11.92,19.92L19.84,12L11.92,4.08L10.5,5.5L16,11H4Z" fill="currentColor"/></svg>
+          </a>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="service-card card-shape-4 reveal">
+          <div class="service-icon-wrap">
+            <svg viewBox="0 0 24 24">
+              <path d="M12,6A3,3 0 0,0 9,9A3,3 0 0,0 12,12A3,3 0 0,0 15,9A3,3 0 0,0 12,6M6,13C3.79,13 2,14.79 2,17V20H10V17C10,14.79 8.21,13 6,13M18,13C15.79,13 14,14.79 14,17V20H22V17C22,14.79 20.21,13 18,13Z" />
+            </svg>
+          </div>
+          <h3>Pediatric Physiotherapy</h3>
+          <p>Helping children overcome developmental delays, congenital motor struggles, and posture abnormalities.</p>
+          <a href="#contact" class="service-link" data-service="pediatric">
+            <span>Book Therapy</span>
+            <svg viewBox="0 0 24 24"><path d="M4,11V13H16L10.5,18.5L11.92,19.92L19.84,12L11.92,4.08L10.5,5.5L16,11H4Z" fill="currentColor"/></svg>
+          </a>
+        </div>
+
+        <!-- Service 5 -->
+        <div class="service-card card-shape-5 reveal">
+          <div class="service-icon-wrap">
+            <svg viewBox="0 0 24 24">
+              <path d="M16,13C15.71,13 15.38,13 15.03,13.05C16.24,14.15 17,15.74 17,17.5V22H22V17.5C22,14.78 19.31,13 16,13M16,11A3,3 0 1,0 16,5A3,3 0 0,0 16,11M8,13C4.69,13 2,14.78 2,17.5V22H14V17.5C14,14.78 11.31,13 8,13M8,11A3,3 0 1,0 8,5A3,3 0 0,0 8,11Z" />
+            </svg>
+          </div>
+          <h3>Geriatric & Fall Prevention</h3>
+          <p>Gentle age-appropriate therapies aimed at optimizing joint health, flexibility, posture, and preventing heavy falls.</p>
+          <a href="#contact" class="service-link" data-service="geriatric">
+            <span>Book Therapy</span>
+            <svg viewBox="0 0 24 24"><path d="M4,11V13H16L10.5,18.5L11.92,19.92L19.84,12L11.92,4.08L10.5,5.5L16,11H4Z" fill="currentColor"/></svg>
+          </a>
+        </div>
+
+        <!-- Service 6 -->
+        <div class="service-card card-shape-6 reveal">
+          <div class="service-icon-wrap">
+            <svg viewBox="0 0 24 24">
+              <path d="M19,3H5C3.89,3 3,3.89 3,5V19C3,20.1 3.9,21 5,21H19C20.1,21 21,20.1 21,19V5C21,3.89 20.1,3 19,3M19,19H5V5H19V19M11,17H13V13H17V11H13V7H11V11H7V13H11V17Z" />
+            </svg>
+          </div>
+          <h3>Post-Surgical Care</h3>
+          <p>Step-by-step guidance after knee/hip replacement, spinal fusion, ligament repair to regain strength and avoid chronic adhesions.</p>
+          <a href="#contact" class="service-link" data-service="post-surgical">
+            <span>Book Therapy</span>
+            <svg viewBox="0 0 24 24"><path d="M4,11V13H16L10.5,18.5L11.92,19.92L19.84,12L11.92,4.08L10.5,5.5L16,11H4Z" fill="currentColor"/></svg>
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Curved Transition (Services -> About) -->
+    <div class="divider divider-bottom">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0,40 C320,90 640,10 960,80 C1200,110 1360,60 1440,40 L1440,120 L0,120 Z" fill="rgba(163, 177, 138, 0.4)"></path>
+        <path d="M0,60 C360,110 720,30 1080,90 C1260,110 1380,80 1440,60 L1440,120 L0,120 Z" fill="#a3b18a"></path>
+      </svg>
+    </div>
+  </section>
+
+
+  <!-- -------------------------------------------------------------
+       ABOUT / JOURNEY SECTION: WINDING VINE TIMELINE
+       ------------------------------------------------------------- -->
+  <section id="about" class="section-padding">
+    <div class="container">
+      <div class="section-header">
+        <span class="subtitle">Our Evolution</span>
+        <h2>Timeline of Healing & Growth</h2>
+      </div>
+
+      <div class="timeline-container">
+        
+        <!-- Winding SVG Line (Scroll Dashoffset Animation) -->
+        <div class="timeline-vine-wrap">
+          <svg class="timeline-vine-svg" viewBox="0 0 80 1000" preserveAspectRatio="none">
+            <path id="vine-path" d="M40,0 Q60,150 20,300 T60,600 T20,900 T40,1000" fill="none" stroke="#283618" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div class="timeline-nodes">
+          
+          <!-- Node 1 -->
+          <div class="timeline-node reveal">
+            <div class="timeline-marker">
+              <svg viewBox="0 0 24 24"><path d="M12,22C17.5,22 22,17.5 22,12C22,6.5 17.5,2 12,2C6.5,2 2,6.5 2,12C2,17.5 6.5,22 12,22M12,20C7.6,20 4,16.4 4,12C4,7.6 7.6,4 12,4C16.4,4 20,7.6 20,12C20,16.4 16.4,20 12,20Z"/></svg>
+            </div>
+            <div class="timeline-node-content">
+              <span class="node-year">2016</span>
+              <h3>The Seed is Planted</h3>
+              <p>Founded with a singular mission in Gurugram: providing a healing space prioritizing one-on-one manual physical therapy over quick mechanical visits.</p>
+            </div>
+          </div>
+
+          <!-- Node 2 -->
+          <div class="timeline-node reveal">
+            <div class="timeline-marker">
+              <svg viewBox="0 0 24 24"><path d="M17.5,2C17.5,2 12,7.5 12,13.5C12,17.5 15,21.5 19,21.5C23,21.5 26,17.5 26,13.5C26,7.5 20.5,2 17.5,2Z"/></svg>
+            </div>
+            <div class="timeline-node-content">
+              <span class="node-year">2019</span>
+              <h3>Advanced Technological Branching</h3>
+              <p>Equipped our setup with advanced robotic rehab systems, high-intensity electrotherapy tools, and state-of-the-art spine biomechanics evaluation grids.</p>
+            </div>
+          </div>
+
+          <!-- Node 3 -->
+          <div class="timeline-node reveal">
+            <div class="timeline-marker">
+              <svg viewBox="0 0 24 24"><path d="M12,2C12,2 3,7 3,13C3,18 7,22 12,22C17,22 21,18 21,13C21,7 12,2 12,2Z"/></svg>
+            </div>
+            <div class="timeline-node-content">
+              <span class="node-year">2022</span>
+              <h3>220+ Verified Reviews Milestone</h3>
+              <p>Achieved a rare patient milestone: over 220 consecutive 5-star digital ratings from grateful residents across Gurugram, building our legacy of integrity.</p>
+            </div>
+          </div>
+
+          <!-- Node 4 -->
+          <div class="timeline-node reveal">
+            <div class="timeline-marker">
+              <svg viewBox="0 0 24 24"><path d="M12,3C12,3 6,8.5 6,14.5C6,18.5 8.7,21.5 12,21.5C15.3,21.5 18,18.5 18,14.5C18,8.5 12,3 12,3Z"/></svg>
+            </div>
+            <div class="timeline-node-content">
+              <span class="node-year">2026</span>
+              <h3>Biophilic Pioneer</h3>
+              <p>Redesigned our facility into a landmark Biophilic Advance Rehab Centre, bringing outdoor botanical elements indoors to create a peaceful healing sanctuary.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Curved Transition (About -> Testimonials) -->
+    <div class="divider divider-bottom">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0,80 C240,120 480,40 720,80 C960,120 1200,40 1440,80 L1440,120 L0,120 Z" fill="#a3b18a"></path>
+        <path d="M0,90 C320,50 640,110 960,60 C1200,30 1360,80 1440,90 L1440,120 L0,120 Z" fill="#3f4e2f"></path>
+      </svg>
+    </div>
+  </section>
+
+
+  <!-- -------------------------------------------------------------
+       TESTIMONIALS SECTION: OVERLAPPING SHUFFLE CARDS
+       ------------------------------------------------------------- -->
+  <section id="testimonials" class="section-padding">
+    <div class="container">
+      <div class="section-header">
+        <span class="subtitle">Patient Voices</span>
+        <h2>Overlapping Healing Journeys</h2>
+      </div>
+
+      <!-- Testimonials overlapping stack container -->
+      <div class="testimonials-stack-container">
+        <div class="testimonials-stack">
+          
+          <!-- Testimonial Card 1 -->
+          <div class="testimonial-card active-card reveal" style="--rotation: -3deg; --offset-x: -25px; --offset-y: -15px; --z-index: 3;">
+            <span class="quote-mark">“</span>
+            <p class="testimonial-body">
+              "After my total knee replacement, I was terrified I wouldn't walk pain-free again. The team at Health Care Physiotherapy worked wonders. In just 6 weeks, I was back to gardening and taking long evening walks!"
+            </p>
+            <div class="testimonial-author-box">
+              <div>
+                <span class="author-name">Ramesh Sharma</span>
+                <span class="author-desc">Knee Arthroplasty Patient, Sector 45</span>
+              </div>
+              <span class="testimonial-stars">★★★★★</span>
+            </div>
+          </div>
+
+          <!-- Testimonial Card 2 -->
+          <div class="testimonial-card reveal" style="--rotation: 2deg; --offset-x: 5px; --offset-y: 10px; --z-index: 2;">
+            <span class="quote-mark">“</span>
+            <p class="testimonial-body">
+              "Outstanding sports rehab! I had a severe grade 2 ankle sprain just weeks before a tournament. Their targeted biomechanical rehabilitation and deep manual therapy got me back on the pitch ahead of schedule."
+            </p>
+            <div class="testimonial-author-box">
+              <div>
+                <span class="author-name">Aarav Goel</span>
+                <span class="author-desc">Footballer, Gurugram</span>
+              </div>
+              <span class="testimonial-stars">★★★★★</span>
+            </div>
+          </div>
+
+          <!-- Testimonial Card 3 -->
+          <div class="testimonial-card reveal" style="--rotation: -1deg; --offset-x: 25px; --offset-y: 35px; --z-index: 1;">
+            <span class="quote-mark">“</span>
+            <p class="testimonial-body">
+              "Highly professional doctors who explain the anatomical root cause instead of just treating symptoms. The calm biophilic design of the clinic itself puts you in a relaxed healing state the minute you enter."
+            </p>
+            <div class="testimonial-author-box">
+              <div>
+                <span class="author-name">Dr. Priya Nair</span>
+                <span class="author-desc">Cervical Spine Patient</span>
+              </div>
+              <span class="testimonial-stars">★★★★★</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="shuffle-hint">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+        <span>Click on any card behind to shuffle it to the front</span>
+      </div>
+
+    </div>
+
+    <!-- Curved Transition (Testimonials -> Contact) -->
+    <div class="divider divider-bottom">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0,60 C360,0 720,100 1080,30 C1260,0 1380,20 1440,40 L1440,120 L0,120 Z" fill="#fefae0"></path>
+      </svg>
+    </div>
+  </section>
+
+
+  <!-- -------------------------------------------------------------
+       CONTACT SECTION: NATURE-FRAME & GOOGLE MAPS
+       ------------------------------------------------------------- -->
+  <section id="contact" class="section-padding">
+    <div class="container">
+      
+      <!-- The Nature Frame (curved organic borders & decorations) -->
+      <div class="nature-frame reveal">
+        
+        <!-- Corner botanical leaf decorations -->
+        <svg class="frame-decor decor-top-left" viewBox="0 0 100 100">
+          <path d="M10,10 Q40,15 50,50 T90,90" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M25,20 C25,20 18,5 10,12 C2,19 18,28 18,28 Z" fill="currentColor"/>
+          <path d="M42,35 C42,35 35,20 27,27 C19,34 35,43 35,43 Z" fill="currentColor"/>
+          <path d="M55,55 C55,55 48,40 40,47 C32,54 48,63 48,63 Z" fill="currentColor"/>
+        </svg>
+        <svg class="frame-decor decor-bottom-right" viewBox="0 0 100 100">
+          <path d="M10,10 Q40,15 50,50 T90,90" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M25,20 C25,20 18,5 10,12 C2,19 18,28 18,28 Z" fill="currentColor"/>
+          <path d="M42,35 C42,35 35,20 27,27 C19,34 35,43 35,43 Z" fill="currentColor"/>
+        </svg>
+
+        <div class="contact-grid">
+          
+          <!-- Contact Form Panel -->
+          <div class="contact-form-side">
+            <h3>Start Your Recovery Pathway</h3>
+            <form id="healing-form" onsubmit="handleFormSubmit(event)">
+              
+              <div class="input-box">
+                <input type="text" id="name" required placeholder=" ">
+                <label for="name">Your Name</label>
+              </div>
+
+              <div class="input-box">
+                <input type="tel" id="phone" required placeholder=" " pattern="^[0-9\-\+\s]{10,15}$">
+                <label for="phone">Phone Number</label>
+              </div>
+
+              <div class="input-box">
+                <select id="service-select" required>
+                  <option value="" disabled selected hidden></option>
+                  <option value="orthopaedic">Orthopaedic Rehab</option>
+                  <option value="neurological">Neurological Recovery</option>
+                  <option value="sports">Sports Injury Care</option>
+                  <option value="pediatric">Pediatric Physiotherapy</option>
+                  <option value="geriatric">Geriatric Care</option>
+                  <option value="post-surgical">Post-Surgical Care</option>
+                </select>
+                <label for="service-select">Select Specialized Service</label>
+              </div>
+
+              <div class="input-box">
+                <textarea id="message" rows="4" required placeholder=" "></textarea>
+                <label for="message">Briefly describe your pain / condition</label>
+              </div>
+
+              <div class="submit-btn-wrap">
+                <button type="submit" class="btn-leaf-submit">
+                  <span>Send Booking Request</span>
+                  <svg viewBox="0 0 24 24"><path d="M2,21L23,12L2,3V10L17,12L2,14V21Z"/></svg>
+                </button>
+              </div>
+
+            </form>
+          </div>
+
+          <!-- Info Panels & Live Map -->
+          <div class="contact-info-side">
+            
+            <div class="info-card">
+              <h4>Operational Information</h4>
+              
+              <div class="info-item">
+                <div class="info-icon">
+                  <svg viewBox="0 0 24 24"><path d="M6.62,10.79C8.06,13.62 10.38,15.94 13.21,17.38L15.41,15.18C15.69,14.9 16.08,14.82 16.43,14.93C17.55,15.3 18.75,15.5 20,15.5A1,1 0 0,1 21,16.5V20A1,1 0 0,1 20,21A17,17 0 0,1 3,4A1,1 0 0,1 4,3H7.5A1,1 0 0,1 8.5,4C8.5,5.25 8.7,6.45 9.07,7.57C9.18,7.92 9.1,8.31 8.82,8.59L6.62,10.79Z"/></svg>
+                </div>
+                <div class="info-text">
+                  <strong>Call Therapist</strong>
+                  <a href="tel:+918571886924">+91 85718 86924</a>
+                </div>
+              </div>
+
+              <div class="info-item">
+                <div class="info-icon">
+                  <svg viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01m-4.88 3.25c.19 0 .38.01.56.02.19 0 .33.07.46.2.13.13.46.99.5 1.07.04.08.06.18.01.29-.05.1-.08.17-.16.27-.08.1-.17.22-.24.3-.08.08-.17.17-.07.34.1.16.43.71.93 1.16.64.57 1.18.75 1.35.84.17.09.27.08.37-.03.1-.11.43-.5.55-.67.12-.17.24-.14.4-.08.16.06 1.02.48 1.2.57.18.09.3.14.34.22.04.08.04.46-.12.92-.16.46-.8 1.1-1.34 1.16-.54.06-1.04-.15-2.26-.64-1.92-.77-3.14-2.73-3.24-2.86-.1-.13-.76-.95-.76-1.81 0-.86.45-1.28.61-1.45.16-.17.33-.23.49-.23z"/></svg>
+                </div>
+                <div class="info-text">
+                  <strong>WhatsApp Therapy</strong>
+                  <a href="https://wa.me/918571886924" target="_blank" rel="noopener">Chat with wa.me/918571886924</a>
+                </div>
+              </div>
+
+              <div class="info-item">
+                <div class="info-icon">
+                  <svg viewBox="0 0 24 24"><path d="M12,2C15.86,2 19,5.14 19,9C19,14.25 12,22 12,22C12,22 5,14.25 5,9C5,5.14 8.14,2 12,2M12,4C9.24,4 7,6.24 7,9C7,11.88 10,16 12,18.57C14,16 17,11.88 17,9C17,6.24 14.76,4 12,4M12,6A3,3 0 0,1 15,9A3,3 0 0,1 12,12A3,3 0 0,1 9,9A3,3 0 0,1 12,6Z"/></svg>
+                </div>
+                <div class="info-text">
+                  <strong>Location</strong>
+                  <p>Advance Rehab Centre, Gurugram, Haryana</p>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Custom Rounded Google Maps Frame -->
+            <div class="map-frame-wrapper">
+              <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d112258.26188267232!2d76.95368523668383!3d28.45949651528612!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d1802b1f32a79%3A0x8cf2d4c06283dbf5!2sGurugram%2C%20Haryana!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" 
+                allowfullscreen="" 
+                loading="lazy">
+              </iframe>
+            </div>
+
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- -------------------------------------------------------------
+       THE TOAST NOTIFICATION CONTAINER
+       ------------------------------------------------------------- -->
+  <div class="toast-alert" id="toast-success">
+    <svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12S6.5 22 12 22 22 17.5 22 12 17.5 2 12 2M10 17L5 12L6.41 10.59L10 14.17L17.59 6.58L19 8L10 17Z" fill="currentColor"/></svg>
+    <span>Healing pathway requested! We will call you back shortly.</span>
+  </div>
+
+
+  <!-- -------------------------------------------------------------
+       FOOTER: ROOTS AND LICENSING
+       ------------------------------------------------------------- -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        
+        <div class="footer-about">
+          <div class="logo footer-logo">
+            <svg class="logo-icon" viewBox="0 0 24 24" style="color: var(--color-leaf-light);">
+              <path d="M17,8C8,10 5.9,16.17 3.82,21.34L2.18,20.66C4.26,15.5 6.3,9.34 15,7.34V3H17V8M17,14H19V21H17V14M17,10H19V12H17V10Z" fill="currentColor"/>
+            </svg>
+            <span>Advance Rehab Centre</span>
+          </div>
+          <p>
+            Combining modern scientific rehabilitation protocols with organic biophilic atmospheres to foster holistic somatic restoration. Built on patient trust and medical excellence.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <h5>Specialty Programs</h5>
+          <ul>
+            <li><a href="#services">Knee & Hip Joint Arthroplasty</a></li>
+            <li><a href="#services">Spine Decompression Rehab</a></li>
+            <li><a href="#services">Neurological Paralysis Care</a></li>
+            <li><a href="#services">Sports Injury return-to-play</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-links">
+          <h5>Connect With Us</h5>
+          <ul>
+            <li><a href="tel:+918571886924">Call: +91 85718 86924</a></li>
+            <li><a href="https://wa.me/918571886924" target="_blank">WhatsApp Chat</a></li>
+            <li><a href="#contact">Gurugram Clinic Address</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Health Care Physiotherapy. All Rights Reserved.</p>
+        <p>Advance Rehab Centre, Gurugram. 220 Verified Reviews.</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- -------------------------------------------------------------
+       13. VANILLA JAVASCRIPT LOGIC
+       ------------------------------------------------------------- -->
+  <script>
+    // A. Dynamic Background Floating Leaf Spawner
+    function spawnBackgroundLeaves() {
+      const container = document.getElementById('leaves-container');
+      if (!container) return;
+
+      const leafCount = 12;
+      const leafSVGs = [
+        `<path d="M17,8C8,10 5.9,16.17 3.82,21.34L2.18,20.66C4.26,15.5 6.3,9.34 15,7.34V3H17V8Z" fill="currentColor"/>`,
+        `<path d="M12,2C12,2 4,8 4,14C4,18.4 7.6,22 12,22C16.4,22 20,18.4 20,14C20,8 12,2 12,2Z" fill="currentColor"/>`,
+        `<path d="M17.5,2C17.5,2 12,7.5 12,13.5C12,17.5 15,21.5 19,21.5C23,21.5 26,17.5 26,13.5C26,7.5 20.5,2 17.5,2Z" fill="currentColor"/>`
+      ];
+
+      for (let i = 0; i < leafCount; i++) {
+        const leaf = document.createElement('div');
+        leaf.className = 'bg-leaf';
+        
+        // Random placement styling
+        const randomLeft = Math.random() * 95;
+        const randomDelay = Math.random() * 15;
+        const randomDuration = 15 + Math.random() * 15;
+        const randomScale = 0.5 + Math.random() * 0.8;
+        const randomSVG = leafSVGs[Math.floor(Math.random() * leafSVGs.length)];
+
+        leaf.style.left = `${randomLeft}%`;
+        leaf.style.animationDelay = `${randomDelay}s`;
+        leaf.style.animationDuration = `${randomDuration}s`;
+        leaf.style.transform = `scale(${randomScale})`;
+        leaf.style.color = '#606c38';
+
+        leaf.innerHTML = `
+          <svg viewBox="0 0 30 30" width="30" height="30">
+            ${randomSVG}
+          </svg>
+        `;
+
+        container.appendChild(leaf);
+      }
+    }
+
+    // B. Floating Navigation Shrink on Scroll
+    window.addEventListener('scroll', () => {
+      const navIsland = document.getElementById('nav-island');
+      if (window.scrollY > 80) {
+        navIsland.classList.add('shrink');
+      } else {
+        navIsland.classList.remove('shrink');
+      }
+    });
+
+    // C. Mobile Menu Open/Close Drawer Toggle
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const btn = document.getElementById('menu-btn');
+      menu.classList.toggle('open');
+      
+      // Toggle Hamburger to cross shape
+      if (menu.classList.contains('open')) {
+        btn.children[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+        btn.children[1].style.opacity = '0';
+        btn.children[2].style.transform = 'rotate(-45deg) translate(6px, -6px)';
+      } else {
+        btn.children[0].style.transform = 'none';
+        btn.children[1].style.opacity = '1';
+        btn.children[2].style.transform = 'none';
+      }
+    }
+
+    document.getElementById('menu-btn').addEventListener('click', toggleMobileMenu);
+
+    // D. Intersection Observer for Scroll Fade & Scale Reveal
+    const revealElements = document.querySelectorAll('.reveal');
+    const observerOptions = {
+      root: null,
+      threshold: 0.12,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          // Optional: unobserve once revealed to keep performance slick
+          // observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // E. Winding Vine Grow Stroke-Dashoffset Handler
+    const vinePath = document.getElementById('vine-path');
+    if (vinePath) {
+      const pathLength = vinePath.getTotalLength();
+      vinePath.style.strokeDasharray = pathLength;
+      vinePath.style.strokeDashoffset = pathLength;
+
+      window.addEventListener('scroll', () => {
+        const aboutSection = document.getElementById('about');
+        if (!aboutSection) return;
+
+        const rect = aboutSection.getBoundingClientRect();
+        const sectionHeight = rect.height;
+        const viewportHeight = window.innerHeight;
+
+        // Calculate progress of section passing through screen viewport
+        let scrolledRatio = (viewportHeight - rect.top) / (sectionHeight + viewportHeight);
+        scrolledRatio = Math.max(0, Math.min(1, scrolledRatio));
+
+        // Animate stroke dashoffset (0 is fully grown)
+        vinePath.style.strokeDashoffset = pathLength - (scrolledRatio * pathLength);
+      });
+    }
+
+    // F. Overlapping Testimonial Stack Card Shuffle Mechanic
+    let zIndexCounter = 10;
+    const cards = document.querySelectorAll('.testimonial-card');
+
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        // Increment z-index to bring clicked card to absolute front
+        zIndexCounter++;
+        card.style.setProperty('--z-index', zIndexCounter);
+
+        // Remove active visual class from others, add to this one
+        cards.forEach(c => c.classList.remove('active-card'));
+        card.classList.add('active-card');
+
+        // Playful spring scale trigger
+        card.style.transform = 'translate(var(--offset-x), calc(var(--offset-y) - 20px)) rotate(0deg) scale(1.08)';
+        setTimeout(() => {
+          card.style.transform = '';
+        }, 500);
+      });
+    });
+
+    // G. Auto-populate Form Select field when Service link is clicked
+    const serviceLinks = document.querySelectorAll('.service-link');
+    const serviceSelect = document.getElementById('service-select');
+
+    serviceLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        const selectedValue = link.getAttribute('data-service');
+        if (selectedValue && serviceSelect) {
+          serviceSelect.value = selectedValue;
+          // Trigger label float refresh
+          serviceSelect.dispatchEvent(new Event('change'));
+        }
+      });
+    });
+
+    // H. Form Submission Mocking & Success Toast Handler
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      
+      const submitBtn = document.querySelector('.btn-leaf-submit');
+      const originalText = submitBtn.innerHTML;
+      
+      // Visual feedback loading
+      submitBtn.innerHTML = `<span>Scheduling Path...</span>`;
+      submitBtn.disabled = true;
+
+      setTimeout(() => {
+        // Show success toast alert
+        const toast = document.getElementById('toast-success');
+        toast.classList.add('show');
+
+        // Reset form input values
+        document.getElementById('healing-form').reset();
+        
+        // Reset submit button state
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+
+        // Clear Success Toast alert after 4.5 seconds
+        setTimeout(() => {
+          toast.classList.remove('show');
+        }, 4500);
+
+      }, 1200);
+    }
+
+    // Start background assets
+    window.addEventListener('DOMContentLoaded', () => {
+      spawnBackgroundLeaves();
+    });
+  </script>
+</body>
+</html>
